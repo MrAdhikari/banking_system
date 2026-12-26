@@ -104,3 +104,13 @@ CREATE TABLE if not exists account_entries (
 
     CHECK (amount > 0)
 );
+
+CREATE TABLE if not exists audit_logs (
+    audit_log_id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    entity_name VARCHAR(50) NOT NULL,
+    entity_id BIGINT,
+    action VARCHAR(50) NOT NULL,
+    actor VARCHAR(100) NOT NULL DEFAULT current_user,
+    details JSONB NOT NULL DEFAULT '{}'::jsonb,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);

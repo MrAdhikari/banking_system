@@ -28,7 +28,6 @@
 --   - Ledger balance: SUM(debit) = SUM(credit) for every completed transaction
 --   - Account balance >= account_types.minimum_balance (where applicable)
 --   - No postings to closed/frozen accounts
---   - audit_logs table constraints (once audit_logs is added to 01_schema.sql)
 --
 -- Note: Safe to re-run (idempotent via pg_constraint checks).
 -- =============================================================================
@@ -222,6 +221,53 @@ BEGIN
         ALTER TABLE account_entries
             ADD CONSTRAINT uq_account_entries_tx_account_type
             UNIQUE (transaction_id, account_id, entry_type);
+    END IF;
+END
+$$;
+
+-- -----------------------------------------------------------------------------
+-- audit_logs
+-- -----------------------------------------------------------------------------
+DO $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1 FROM pg_constraint
+        WHERE conname = 'chk_audit_logs_entity_name_not_blank'
+          AND conrelid = 'audit_logs'::regclass
+    ) THEN
+        ALTER TABLE audit_logs
+            ADD CONSTRAINT chk_audit_logs_entity_name_not_blank
+            CHECK (btrim(entity_name) <> '');
+    END IF;
+
+    IF NOT EXISTS (
+        SELECT 1 FROM pg_constraint
+        WHERE conname = 'chk_audit_logs_action_not_blank'
+          AND conrelid = 'audit_logs'::regclass
+    ) THEN
+        ALTER TABLE audit_logs
+            ADD CONSTRAINT chk_audit_logs_action_not_blank
+            CHECK (btrim(action) <> '');
+    END IF;
+
+    IF NOT EXISTS (
+        SELECT 1 FROM pg_constraint
+        WHERE conname = 'chk_audit_logs_actor_not_blank'
+          AND conrelid = 'audit_logs'::regclass
+    ) THEN
+        ALTER TABLE audit_logs
+            ADD CONSTRAINT chk_audit_logs_actor_not_blank
+            CHECK (btrim(actor) <> '');
+    END IF;
+
+    IF NOT EXISTS (
+        SELECT 1 FROM pg_constraint
+        WHERE conname = 'chk_audit_logs_details_object'
+          AND conrelid = 'audit_logs'::regclass
+    ) THEN
+        ALTER TABLE audit_logs
+            ADD CONSTRAINT chk_audit_logs_details_object
+            CHECK (jsonb_typeof(details) = 'object');
     END IF;
 END
 $$;
