@@ -4,7 +4,7 @@ A hands-on database engineering project focused on designing, implementing, and 
 
 The project explores relational database design, financial data integrity, ACID transactions, concurrency control, query optimization, database administration, and reliable data operations.
 
-> **Project status:** In Development  
+> **Project status:** Completed
 > **Primary focus:** PostgreSQL and Relational Database Engineering  
 > **Application language:** Python 3.13  
 > **Database:** PostgreSQL 17
@@ -814,7 +814,7 @@ These extensions are optional and will be considered after the core database eng
 Electronics, Communication and Information Engineering  
 Pulchowk Campus, Institute of Engineering (IOE)
 
-Interested in Data Engineering, Database Systems, AI/ML, and scalable data infrastructure.
+Data Engineering, Database Systems and AI/ML
 
 ---
 
