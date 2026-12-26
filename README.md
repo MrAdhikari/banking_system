@@ -4,7 +4,7 @@ A hands-on database engineering project focused on designing, implementing, and 
 
 The project explores relational database design, financial data integrity, ACID transactions, concurrency control, query optimization, database administration, and reliable data operations.
 
-> **Project status:** Completed
+> **Project status:** Completed 
 > **Primary focus:** PostgreSQL and Relational Database Engineering  
 > **Application language:** Python 3.13  
 > **Database:** PostgreSQL 17
