@@ -1,4 +1,8 @@
-"""Account, branch, and account-type management operations."""
+"""Public exports for account, branch, and account-type operations.
+
+This package interface exposes the account service functions without requiring
+callers to import banking_postgresql.accounts.service directly.
+"""
 
 from .service import (
     create_account,

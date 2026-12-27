@@ -1,4 +1,9 @@
-"""Tests for deposits, withdrawals, transfers, reversals, and reporting."""
+"""Test financial transaction behavior and ledger outcomes.
+
+Coverage includes successful deposits, withdrawals and transfers; minimum
+balance and insufficient-funds errors; invalid destination and frozen-account
+cases; reversals; account history; and balance-ledger reconciliation.
+"""
 
 from decimal import Decimal
 

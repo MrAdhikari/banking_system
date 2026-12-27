@@ -355,6 +355,50 @@ banking-postgresql/
 
 *Note: This is the target structure, not a claim that every directory and module has already been implemented.*
 
+### File Guide
+
+#### Python code files
+
+| File | Purpose |
+|---|---|
+| `src/banking_postgresql/__init__.py` | Defines the package entry-point command. |
+| `src/banking_postgresql/exceptions.py` | Defines domain exceptions for not-found, validation, duplicate, balance, status, idempotency, and ledger errors. |
+| `src/banking_postgresql/setup/connection_db.py` | Loads `.env` and creates direct Psycopg database connections. |
+| `src/banking_postgresql/setup/setup_db.py` | Runs the numbered SQL setup files to initialize the database. |
+| `src/banking_postgresql/database/connection.py` | Builds connections and SQLAlchemy engines, and provides transaction context management. |
+| `src/banking_postgresql/database/queries.py` | Provides parameterized helpers for fetching one row, fetching rows, and executing statements. |
+| `src/banking_postgresql/customers/service.py` | Implements customer create, read, update, listing, and delete operations. |
+| `src/banking_postgresql/accounts/service.py` | Implements branches, account types, accounts, status changes, and balance lookup. |
+| `src/banking_postgresql/transactions/service.py` | Implements deposits, withdrawals, transfers, reversals, idempotency, locking, and history. |
+| `src/banking_postgresql/reports/service.py` | Builds summaries and reconciliation reports and returns PostgreSQL query plans. |
+| `src/banking_postgresql/{accounts,customers,database,reports,setup,transactions}/__init__.py` | Expose package modules and re-export their public service functions and types. |
+| `scripts/generate_data.py` | Seeds branches, customers, accounts, and sample financial operations for testing. |
+| `scripts/benchmark.py` | Times representative queries and prints `EXPLAIN (ANALYZE, BUFFERS)` plans. |
+
+#### SQL files
+
+| File | Purpose |
+|---|---|
+| `sql/01_schema.sql` | Creates the base tables, primary keys, foreign keys, and core value constraints. |
+| `sql/02_constraints.sql` | Adds checks and deferred validation rules for stronger cross-field and cross-row integrity. |
+| `sql/03_indexes.sql` | Creates B-tree, partial, composite, and GIN indexes for common access patterns. |
+| `sql/04_functions.sql` | Defines trigger helpers and functions for ledger validation, balance lookup, and reconciliation. |
+| `sql/05_triggers.sql` | Adds protection against ledger mutation, invalid postings, minimum-balance breaches, and missing audits. |
+| `sql/06_views.sql` | Defines account, ledger, branch, daily-summary, and reconciliation reporting views. |
+| `sql/07_analytics.sql` | Provides read-only analytics, discrepancy detection, and EXPLAIN/storage diagnostic queries. |
+
+#### Tests
+
+| File | Purpose |
+|---|---|
+| `tests/conftest.py` | Configures the test database connection and shared database fixtures. |
+| `tests/test_customers.py` | Tests customer validation and CRUD behavior. |
+| `tests/test_accounts.py` | Tests account creation, opening balances, uniqueness, status changes, and audit logs. |
+| `tests/test_transactions.py` | Tests deposits, withdrawals, transfers, reversals, and ledger reconciliation. |
+| `tests/test_concurrency.py` | Tests concurrent withdrawals and transfers for overdraw and deadlock safety. |
+| `tests/test_idempotency.py` | Tests duplicate and concurrent requests that must execute only once. |
+| `tests/test_integrity.py` | Tests constraints, frozen accounts, immutable ledger entries, and audit integrity. |
+
 ### Directory Responsibilities
 
 | Directory | Responsibility |

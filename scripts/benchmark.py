@@ -1,5 +1,10 @@
 """Benchmark representative banking queries using EXPLAIN (ANALYZE, BUFFERS).
 
+This script samples active-account and recent-ledger workloads plus reporting and
+reconciliation views.  It measures minimum, median, and maximum latency over a
+configurable iteration count and displays PostgreSQL plans, actual rows, and buffer
+information to support index and query tuning.
+
 Usage:
     uv run python scripts/benchmark.py --iterations 10
 """

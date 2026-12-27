@@ -1,4 +1,9 @@
-"""Tests for account, branch, and account-type operations."""
+"""Test account, branch, and account-type behavior.
+
+Coverage includes opening balances and ledger reconciliation, account-number
+uniqueness, customer account listings, branch/type creation, status transitions,
+balance lookups, and audit records created by account changes.
+"""
 
 from decimal import Decimal
 

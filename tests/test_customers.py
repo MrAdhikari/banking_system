@@ -1,4 +1,9 @@
-"""Tests for customer CRUD operations."""
+"""Test customer validation and CRUD behavior.
+
+Coverage includes customer creation and retrieval, email and phone uniqueness,
+case-insensitive duplicate email handling, invalid input, updates, pagination,
+and protection against deleting customers that still own accounts.
+"""
 
 from datetime import date
 

@@ -1,4 +1,8 @@
-"""Customer management operations."""
+"""Public exports for customer management operations.
+
+Callers use this package to access customer create, retrieve, update, list,
+and delete functions without depending on the internal service module.
+"""
 
 from .service import (
     create_customer,

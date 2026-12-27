@@ -1,4 +1,10 @@
-"""Branch, account-type, and customer account management backed by PostgreSQL."""
+"""Manage branches, account types, and customer accounts.
+
+This service converts monetary inputs to two-decimal Decimal values, validates
+account status transitions and opening balances, creates branch and account-type
+reference records, and performs account lookups and listings.  Database uniqueness
+and foreign-key failures are translated into domain exceptions for callers.
+"""
 
 from decimal import Decimal, InvalidOperation
 from typing import Any

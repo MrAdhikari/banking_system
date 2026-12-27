@@ -1,5 +1,10 @@
 """Generate realistic synthetic banking data for local testing and benchmarks.
 
+This script seeds missing reference data, creates uniquely named customers and
+accounts, and performs random deposits, withdrawals, and transfers.  Command-line
+counts and a reproducible random seed control the generated dataset.  Existing
+duplicate resources are safely skipped; insufficient-funds operations are omitted.
+
 Usage:
     uv run python scripts/generate_data.py --branches 5 --customers 50 --accounts 100 --operations 200
 """

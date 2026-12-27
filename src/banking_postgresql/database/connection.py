@@ -1,4 +1,10 @@
-"""PostgreSQL connection, transaction, and SQLAlchemy engine helpers."""
+"""Provide PostgreSQL connection, transaction, URL, and engine helpers.
+
+This module wraps setup.connection_db for application use, optionally enabling
+dictionary-shaped rows.  transaction() manages connection lifecycle and commit or
+rollback behavior; get_database_url() builds a credential-escaped SQLAlchemy
+Psycopg URL, and create_db_engine() creates a pre-ping-enabled engine.
+"""
 
 import os
 from collections.abc import Iterator

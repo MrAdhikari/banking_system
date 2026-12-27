@@ -1,4 +1,11 @@
-"""ACID, concurrency-safe, and idempotent financial operations."""
+"""Execute ACID, concurrency-safe, and idempotent financial operations.
+
+This module normalizes monetary values, locks accounts in a stable order,
+inserts and reconciles debit/credit ledger entries, and provides deposits,
+withdrawals, transfers, reversals, transaction lookups, and account history.
+Repeated references are matched or rejected by idempotency rules before work
+is performed, while PostgreSQL transactions coordinate commit and rollback.
+"""
 
 from decimal import Decimal, InvalidOperation
 from typing import Any

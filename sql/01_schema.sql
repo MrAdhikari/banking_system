@@ -1,4 +1,15 @@
 
+-- =============================================================================
+-- 01_schema.sql
+-- Defines the base relational tables and primary financial entities.
+--
+-- Creates customers and branches, account types and accounts, transactions,
+-- double-entry account ledger entries, and audit log records.  This file also
+-- establishes primary keys, foreign-key relationships, uniqueness constraints,
+-- basic status and amount checks, and NUMERIC/TIMESTAMPTZ financial types.
+-- It is intended to be run before 02_constraints.sql through 06_views.sql.
+-- =============================================================================
+
 CREATE TABLE if not exists customers (
     customer_id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     full_name VARCHAR(150) NOT NULL,

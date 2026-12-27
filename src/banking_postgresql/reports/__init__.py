@@ -1,4 +1,8 @@
-"""Reporting, reconciliation, and query-plan helpers."""
+"""Public exports for reporting and PostgreSQL diagnostics.
+
+This package exposes summaries, reconciliation and audit reports, account
+reconciliation, top-customer reporting, and EXPLAIN plan helpers.
+"""
 
 from .service import (
     explain_query,

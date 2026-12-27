@@ -1,4 +1,10 @@
-"""Domain exceptions for the banking PostgreSQL layer."""
+"""Domain exceptions for the banking PostgreSQL application.
+
+These typed exceptions separate expected business-rule failures from driver or
+unexpected system errors.  Service functions raise them for invalid input,
+missing records, uniqueness conflicts, account status restrictions, insufficient
+funds, idempotency mismatches, and ledger integrity problems.
+"""
 
 
 class BankingError(Exception):

@@ -1,4 +1,10 @@
-"""Customer CRUD operations backed by PostgreSQL."""
+"""Implement customer CRUD operations backed by PostgreSQL.
+
+This service validates names, email addresses, phones, dates, and pagination
+inputs; creates and updates customer records; performs case-insensitive email
+and phone lookups; maps database uniqueness and missing-record conditions to
+domain exceptions; and prevents deletion when linked accounts exist.
+"""
 
 from datetime import date
 from typing import Any

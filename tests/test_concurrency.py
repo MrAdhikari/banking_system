@@ -1,4 +1,10 @@
-"""Concurrency and deadlock-safety tests using parallel PostgreSQL connections."""
+"""Test concurrency safety and deadlock prevention.
+
+This module runs simultaneous operations on separate PostgreSQL connections.
+It verifies that concurrent withdrawals cannot overdraw an account and that
+opposite-direction transfers lock accounts in an order that avoids deadlocks
+while preserving ledger reconciliation.
+"""
 
 from concurrent.futures import ThreadPoolExecutor
 from decimal import Decimal

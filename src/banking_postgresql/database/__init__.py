@@ -1,4 +1,8 @@
-"""Database connection and query access layer."""
+"""Public exports for database connection and query access.
+
+This package presents connection management, SQLAlchemy engine creation,
+transaction contexts, and parameterized query helpers through one interface.
+"""
 
 from .connection import (
     create_db_engine,

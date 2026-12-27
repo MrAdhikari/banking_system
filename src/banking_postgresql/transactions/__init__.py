@@ -1,4 +1,8 @@
-"""Financial transaction operations (deposits, withdrawals, transfers, reversals)."""
+"""Public exports for financial transaction operations.
+
+This package exposes deposits, withdrawals, transfers, reversals, transaction
+lookups, idempotency-aware execution, and account history.
+"""
 
 from .service import (
     deposit,

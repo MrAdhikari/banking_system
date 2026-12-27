@@ -1,4 +1,9 @@
-"""Direct PostgreSQL integrity tests (constraints and triggers)."""
+"""Test database-level constraints, triggers, and append-only integrity.
+
+Coverage includes foreign keys, negative amounts, account status rules,
+deferred ledger balancing, frozen-account postings, minimum balances, immutable
+ledger entries, audit JSON structure, and raw SQL behavior bypassing services.
+"""
 
 from decimal import Decimal
 from uuid import uuid4

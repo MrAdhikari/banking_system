@@ -1,4 +1,10 @@
-"""Shared pytest fixtures for PostgreSQL integration tests."""
+"""Configure PostgreSQL integration-test fixtures and database isolation.
+
+This module initializes the schema before tests, supplies environment-created
+connections and reference-data fixtures, and truncates transaction data between
+tests.  Its fixtures keep customers, branches, account types, accounts, and
+financial operations independently reusable across the test modules.
+"""
 
 from collections.abc import Callable, Iterator
 from decimal import Decimal

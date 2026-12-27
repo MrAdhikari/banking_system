@@ -1,4 +1,11 @@
-"""Database initialization script that executes SQL setup files in order."""
+"""Initialize the PostgreSQL schema from the project's ordered SQL files.
+
+initialize_database() validates and executes 01_schema.sql through 06_views.sql
+in dependency order using one Psycopg connection.  The module is runnable
+directly and also provides create_tables() as a backward-compatible wrapper.
+It does not run 07_analytics.sql because that file contains read-only exploratory
+and diagnostic statements intended for manual execution.
+"""
 
 from pathlib import Path
 from typing import LiteralString, cast

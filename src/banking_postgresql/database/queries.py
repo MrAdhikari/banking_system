@@ -1,4 +1,10 @@
-"""Parameterized query execution helpers for Psycopg 3."""
+"""Provide small, parameterized, reusable Psycopg 3 query helpers.
+
+fetch_one() and fetch_all() execute SQL with dict_row output; execute() runs
+INSERT, UPDATE, or DELETE statements and reports the affected row count.  All
+functions accept positional or named parameters through psycopg and avoid
+string interpolation of application data.
+"""
 
 from collections.abc import Mapping, Sequence
 from typing import Any

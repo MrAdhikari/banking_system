@@ -1,4 +1,10 @@
-"""Reporting, ledger reconciliation, audit queries, and EXPLAIN helpers."""
+"""Provide reporting, reconciliation, audit, and query-plan helpers.
+
+The functions aggregate branch and customer information, summarize transactions
+by date, compare account balances with ledger totals, and display audit history.
+reconcile_account() validates a single account and explain_query() wraps PostgreSQL
+EXPLAIN output for use in performance analysis.
+"""
 
 from datetime import date
 from typing import Any

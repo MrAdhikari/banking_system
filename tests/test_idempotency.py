@@ -1,4 +1,9 @@
-"""Tests for idempotent financial operations under retries and concurrency."""
+"""Test retry and concurrency behavior for idempotent transactions.
+
+The module verifies that reused reference IDs return the original matching
+operation, mismatched parameters are rejected, and simultaneous duplicate
+requests execute only once without creating duplicate money movements.
+"""
 
 from concurrent.futures import ThreadPoolExecutor
 from decimal import Decimal

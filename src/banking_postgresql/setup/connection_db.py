@@ -1,4 +1,10 @@
-"""PostgreSQL database connection helper."""
+"""Load local database settings and create Psycopg 3 connections.
+
+This module reads POSTGRES_* variables from the project .env file, validates
+required values and the port, and exposes get_connection() for setup scripts
+and application services.  Connections use the environment-specific database
+rather than embedding credentials in source code.
+"""
 
 import os
 from pathlib import Path
